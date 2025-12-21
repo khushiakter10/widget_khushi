@@ -1,5 +1,13 @@
+//
+//
+//
+//
+
+
+
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:widget_khushi/features/onboarding_widget/onbording_1.dart';
 
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
@@ -9,17 +17,36 @@ class LoadingScreen extends StatefulWidget {
 }
 
 class _LoadingScreenState extends State<LoadingScreen> {
-
   @override
   void initState() {
     super.initState();
 
     Timer(const Duration(seconds: 3), () {
-      // TODO: Onboarding screen এ navigate করবে
-      // Navigator.pushReplacement(
-      //   context,
-      //   MaterialPageRoute(builder: (context) => const OnboardingScreen()),
-      // );
+      Navigator.pushReplacement(
+        context,
+        PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 600),
+          pageBuilder: (context, animation, secondaryAnimation) =>
+          const OnboardingScreen(),
+          transitionsBuilder:
+              (context, animation, secondaryAnimation, child) {
+            final offsetAnimation = Tween<Offset>(
+              begin: const Offset(1.0, 0.0), // 👉 right → left
+              end: Offset.zero,
+            ).animate(
+              CurvedAnimation(
+                parent: animation,
+                curve: Curves.easeInOut,
+              ),
+            );
+
+            return SlideTransition(
+              position: offsetAnimation,
+              child: child,
+            );
+          },
+        ),
+      );
     });
   }
 
@@ -54,3 +81,4 @@ class _LoadingScreenState extends State<LoadingScreen> {
     );
   }
 }
+
