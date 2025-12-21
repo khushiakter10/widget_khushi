@@ -2,6 +2,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:widget_khushi/features/loading_screen.dart';
 import 'package:widget_khushi/features/onboarding_widget/onbording_1.dart';
 
 
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return  const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Onbording1(),
+      home: LoadingScreen (),
     );
   }
 }

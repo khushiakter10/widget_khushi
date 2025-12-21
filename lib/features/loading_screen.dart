@@ -1,7 +1,27 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
-class LoadingScreen extends StatelessWidget {
+class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
+
+  @override
+  State<LoadingScreen> createState() => _LoadingScreenState();
+}
+
+class _LoadingScreenState extends State<LoadingScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    Timer(const Duration(seconds: 3), () {
+      // TODO: Onboarding screen এ navigate করবে
+      // Navigator.pushReplacement(
+      //   context,
+      //   MaterialPageRoute(builder: (context) => const OnboardingScreen()),
+      // );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -11,18 +31,22 @@ class LoadingScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: const [
-            CircularProgressIndicator(
-              strokeWidth: 3,
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.red),
+            Icon(
+              Icons.flutter_dash,
+              size: 100,
+              color: Colors.red,
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 20),
             Text(
-              'Loading...',
+              "Widget Khushi",
               style: TextStyle(
-                fontSize: 16,
-                color: Colors.black54,
-                fontWeight: FontWeight.w500,
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
               ),
+            ),
+            SizedBox(height: 30),
+            CircularProgressIndicator(
+              color: Colors.red,
             ),
           ],
         ),
@@ -30,6 +54,3 @@ class LoadingScreen extends StatelessWidget {
     );
   }
 }
-
-// Use this screen like:
-// Navigator.push(context, MaterialPageRoute(builder: (_) => const LoadingScreen()));
